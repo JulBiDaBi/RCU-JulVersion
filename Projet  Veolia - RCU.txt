@@ -1,0 +1,65 @@
+Projet : Veolia - RCU
+
+-------------------------------------------------------------------------
+* Phase 1 : Configuration environnement Azure ML & Connexion Fabric - AZM
+-------------------------------------------------------------------------
+==> Etape 1 : Audit des dépendances réelles du projet
+$cat requirements.txt && echo "---" && cat pyproject.toml && echo "---" && cat .python-version
+
+cat config.py
+
+==> Etape 2 : Génération d"un fichier conda.yaml
+voir le fichier RCU-JulVersion/conda.yaml
+
+==> Etape 3 : Génération du fichier fabric_connector.py
+voir le fichier RCU-JulVersion/fabric_connector.py
+pour lancer ce fichier, se référer au fichier FABRIC_SETUP.md
+
+==> Etape 4 : Lancement du Job
+lancer le fichier RCU-JulVersion/submit_job.py
+-- Consignes de lancement 
+# Avec un Compute Cluster
+$python submit_job.py --compute-type cluster --compute-name <NOM_CLUSTER>
+
+# Avec une Compute Instance
+$python submit_job.py --compute-type instance --compute-name <NOM_INSTANCE>
+
+-- Résultat attendu dans Azure ML Studio après soumission
+Expériences → rcu-inference-sac
+    └── rcu-inference-20250429_143022   ← run horodaté
+            ├── Logs (stdout / stderr de main.py)
+            ├── Métriques MLflow (si loggées dans main.py)
+            └── Outputs & artefacts
+
+==> Etape 5 : Enrégistrement de l'environnonement Azure ML dans le workspace
+voir le fichier RCU-JulVersion/register_environment.py
+-- Consignes de lancement (dans Terminal Azure ML)
+# 1ère fois — enregistrement initial
+$python register_environment.py
+
+# Vérifier les versions enregistrées
+$python register_environment.py --check
+
+# Après une modification de conda.yaml — nouvelle version auto
+python register_environment.py --bump-version
+
+
+-------------------------------------------------------------------------
+* Structure du RCU-JulVersion
+RCU-JulVersion/
+│
+├── main.py
+├── fabric_connector.py
+├── environment.py
+├── data_preprocessing.py
+├── metrics.py
+├── visualization.py
+├── config.py
+│
+├── submit_training_job.py
+├── register_environment.py
+│
+├── conda.yaml
+├── FABRIC_SETUP.md
+│
+└── model_artifacts/

@@ -1,0 +1,59 @@
+# ============================================================
+# conda.yaml — Environnement Azure ML Studio
+# Projet   : RCU (Réseau de Chaleur Urbain)
+# Python   : 3.13
+# Usage    : Azure ML Environment (SDK v2) + Fabric Delta Lake
+# ============================================================
+
+name: rcu-azureml-env
+
+channels:
+  - conda-forge
+  - defaults
+
+dependencies:
+  # ----------------------------------------------------------
+  # Runtime Python
+  # ----------------------------------------------------------
+  - python=3.13
+
+  # ----------------------------------------------------------
+  # Packages conda (compilés natifs — plus stables)
+  # ----------------------------------------------------------
+  - conda-forge::numpy>=1.26
+  - conda-forge::pandas>=2.2
+  - conda-forge::matplotlib>=3.9
+  - conda-forge::pyarrow>=18.0        # >= 24.0 forcé via pip
+  - conda-forge::scikit-learn>=1.5    # dépendance de stable-baselines3
+
+  # ----------------------------------------------------------
+  # Pip — packages absents ou trop anciens sur conda-forge
+  # ----------------------------------------------------------
+  - pip:
+
+    # === Projet RCU =========================================
+    - gymnasium>=1.0.0
+    - stable-baselines3>=2.3.0
+    - iapws>=1.5
+    - ruptures>=1.1.9
+    - holidays>=0.55
+    - pyarrow>=24.0.0                 # version exacte requise par le projet
+
+    # === Azure ML SDK v2 ====================================
+    - azure-ai-ml>=1.16.0
+    - azure-mlflow>=1.0.0
+    - mlflow>=2.14.0
+
+    # === Authentification Azure =============================
+    - azure-identity>=1.17.0
+
+    # === Connexion Microsoft Fabric / Delta Lake ============
+    - deltalake>=0.19.0               # lecture Delta pur Python (sans Spark)
+    - adlfs>=2024.4.0                 # filesystem ADLS Gen2
+    - fsspec>=2024.6.0                # abstraction filesystem
+    - azure-storage-file-datalake>=12.15.0
+    - azure-storage-blob>=12.21.0
+
+    # === Utilitaires ========================================
+    - python-dotenv>=1.0.0
+    - tqdm>=4.66
